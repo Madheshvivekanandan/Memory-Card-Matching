@@ -1,9 +1,10 @@
 import React from 'react';
 
-const Card = ({ cardId, isFlipped, isMatched, isMismatched, onClick, imagePath }) => {
+const Card = ({ cardId, isFlipped, isMatched, isMismatched, isPreviewEnding, cardIndex, onClick, imagePath }) => {
   return (
     <div 
-      className={`card-container ${isFlipped ? 'is-flipped' : ''} ${isMatched ? 'is-matched' : ''} ${isMismatched ? 'is-mismatched' : ''}`}
+      className={`card-container ${isFlipped ? 'is-flipped' : ''} ${isMatched ? 'is-matched' : ''} ${isMismatched ? 'is-mismatched' : ''} ${isPreviewEnding ? 'preview-ending' : ''}`}
+      style={{ '--i': cardIndex }}
       onClick={onClick}
     >
       <div className="card-inner">

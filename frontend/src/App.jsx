@@ -37,12 +37,20 @@ function App() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-      {gameState === 'START' && <StartScreen onStart={startGame} />}
+      {gameState === 'START' && (
+        <div key="start" className="screen-enter" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+          <StartScreen onStart={startGame} />
+        </div>
+      )}
       {gameState === 'PLAYING' && gameData && (
-        <GameBoard gameData={gameData} onFinish={finishGame} onQuit={playAgain} />
+        <div key="playing" className="screen-enter" style={{ width: '100%', height: '100%', display: 'flex', justifyContent: 'center' }}>
+          <GameBoard gameData={gameData} onFinish={finishGame} onQuit={playAgain} />
+        </div>
       )}
       {gameState === 'RESULT' && resultData && (
-        <ResultScreen resultData={resultData} onPlayAgain={playAgain} />
+        <div key="result" className="screen-enter" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+          <ResultScreen resultData={resultData} onPlayAgain={playAgain} />
+        </div>
       )}
     </div>
   );

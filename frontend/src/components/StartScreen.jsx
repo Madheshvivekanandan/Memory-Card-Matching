@@ -22,15 +22,7 @@ const StartScreen = ({ onStart }) => {
             <div 
               key={diff.id}
               onClick={() => setDifficulty(diff.id)}
-              style={{
-                padding: '1rem',
-                borderRadius: '12px',
-                border: `2px solid ${difficulty === diff.id ? 'var(--accent)' : 'var(--card-border)'}`,
-                background: difficulty === diff.id ? 'rgba(139, 92, 246, 0.1)' : 'rgba(255,255,255,0.02)',
-                cursor: 'pointer',
-                transition: 'all 0.2s',
-                boxShadow: difficulty === diff.id ? '0 0 15px var(--accent-glow)' : 'none'
-              }}
+              className={`difficulty-card ${difficulty === diff.id ? 'selected' : ''}`}
             >
               <div style={{ fontWeight: 'bold', fontSize: '1.1rem', marginBottom: '0.25rem' }}>{diff.name}</div>
               <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{diff.grid} | {diff.pairs} Pairs</div>

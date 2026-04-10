@@ -9,6 +9,7 @@ const GameBoard = ({ gameData, onFinish, onQuit }) => {
   const [locked, setLocked] = useState(true); // Locked during preview or resolving
   const [previewPhase, setPreviewPhase] = useState(true);
   const [previewTimer, setPreviewTimer] = useState(3);
+  const [previewEnding, setPreviewEnding] = useState(false); // triggers cascade flip-back CSS
   
   const [timeLeft, setTimeLeft] = useState(180);
   const [moves, setMoves] = useState(0);
@@ -29,8 +30,15 @@ const GameBoard = ({ gameData, onFinish, onQuit }) => {
           setPreviewTimer(pt);
           if (pt <= 0) {
             clearInterval(pInt);
-            setPreviewPhase(false);
-            setLocked(false);
+            // Trigger staggered cascade flip-back before unlocking
+            setPreviewEnding(true);
+            const totalCards = data.deck.length;
+            const cascadeDuration = totalCards * 35 + 400; // wait for all cards to flip
+            setTimeout(() => {
+              setPreviewEnding(false);
+              setPreviewPhase(false);
+              setLocked(false);
+            }, cascadeDuration);
           }
         }, 1000);
       } catch (e) {
@@ -137,7 +145,9 @@ const GameBoard = ({ gameData, onFinish, onQuit }) => {
          <div>
             <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Time Left</div>
             <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: timeLeft <= 30 ? 'var(--error)' : 'white' }}>
-              {fmtTime(timeLeft)}
+              <span className={timeLeft <= 30 && !previewPhase ? 'timer-urgent' : ''}>
+                {fmtTime(timeLeft)}
+              </span>
             </div>
          </div>
          <div>
@@ -189,6 +199,8 @@ const GameBoard = ({ gameData, onFinish, onQuit }) => {
                   isFlipped={isFlipped}
                   isMatched={isMatched}
                   isMismatched={isMismatched}
+                  isPreviewEnding={previewEnding}
+                  cardIndex={idx}
                   onClick={() => handleCardClick(idx)}
                 />
               );

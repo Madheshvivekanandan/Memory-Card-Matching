@@ -95,6 +95,8 @@ h1.title-glow {
   cursor: pointer;
   width: 100%;
   aspect-ratio: 3/4;
+  animation: cardDeal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
 }
 
 .card-inner {
@@ -190,4 +192,133 @@ h1.title-glow {
   25% { transform: rotateY(180deg) translateX(-5px); }
   50% { transform: rotateY(180deg) translateX(5px); }
   75% { transform: rotateY(180deg) translateX(-5px); }
+}
+
+/* ─────────────────────────────────────────────
+   1. SCREEN FADE-IN TRANSITION
+   Applied to every screen mount in App.jsx
+───────────────────────────────────────────── */
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.screen-enter {
+  animation: screenFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─────────────────────────────────────────────
+   2. DIFFICULTY CARD HOVER LIFT
+   Replaces inline transition styles in StartScreen
+───────────────────────────────────────────── */
+.difficulty-card {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--card-border);
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              border-color 0.2s ease, background 0.2s ease;
+}
+
+.difficulty-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.difficulty-card.selected {
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.difficulty-card.selected:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* ─────────────────────────────────────────────
+   3. STAGGERED CARD DEAL (entrance animation)
+   --i CSS variable set per-card in GameBoard.jsx
+───────────────────────────────────────────── */
+@keyframes cardDeal {
+  from {
+    opacity: 0;
+    transform: scale(0.75) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   4. PREVIEW CASCADE FLIP-BACK
+   When preview ends, cards flip back with a wave.
+   .preview-ending class added briefly in GameBoard.
+───────────────────────────────────────────── */
+.card-container.preview-ending .card-inner {
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+
+/* ─────────────────────────────────────────────
+   5. TIMER URGENCY PULSE
+   Applied to timer text when timeLeft <= 30
+───────────────────────────────────────────── */
+@keyframes timerPulse {
+  0%, 100% { transform: scale(1);    text-shadow: none; }
+  50%       { transform: scale(1.18); text-shadow: 0 0 12px rgba(239, 68, 68, 0.8); }
+}
+
+.timer-urgent {
+  animation: timerPulse 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* ─────────────────────────────────────────────
+   7. WIN CELEBRATION PARTICLES
+   Spans injected in ResultScreen.jsx on win
+───────────────────────────────────────────── */
+@keyframes confettiFly {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) rotate(720deg) scale(0.5);
+  }
+}
+
+.confetti-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.confetti-particle {
+  position: absolute;
+  bottom: 20%;
+  font-size: 1.4rem;
+  animation: confettiFly 1.4s ease-out both;
+  animation-delay: calc(var(--ci, 0) * 120ms);
+}
+
+/* ─────────────────────────────────────────────
+   8. MATCHED CARD SUBTLE FADE
+   Dims and slightly shrinks matched pairs so
+   remaining unmatched cards stand out more.
+───────────────────────────────────────────── */
+.card-container.is-matched {
+  animation: none; /* cancel the deal stagger once matched */
+  transition: opacity 0.5s ease 0.9s, transform 0.5s ease 0.9s;
+  opacity: 0.72;
+  transform: scale(0.95);
 }
